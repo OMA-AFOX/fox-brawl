@@ -21,17 +21,17 @@ export const signsAt = (m) => { const bar = m.beat * 8, n = Math.floor(m.t / bar
 
 export const STAGES = {
   island: {
-    name: 'Windmill Island', from: 'Tailwind', beat: 30, trick: 'The wind picks up. Watch the pinwheels.',
+    name: 'Windmill Island', from: 'Tailwind', beat: 27, trick: 'The wind picks up. Watch the pinwheels.',
     floors: [{ x0: -122, x1: 122, y: 0 }, soft(-66, 43, 56), soft(70, 56, 52)],
     tick(m) { m.wind = windAt(m.t) * 0.42; },
   },
   valley: {
-    name: 'Foxglove Valley', from: 'Foxglove', beat: 30, trick: 'You can stand on the windmill’s sails.',
+    name: 'Foxglove Valley', from: 'Foxglove', beat: 26, trick: 'You can stand on the windmill’s sails.',
     floors: [{ x0: -112, x1: 112, y: 0 }, ...[0, 1, 2, 3].map((i) => soft(SAILS.x + Math.cos(i * Math.PI / 2) * SAILS.r, SAILS.y + Math.sin(i * Math.PI / 2) * SAILS.r, SAILS.w))],
     tick(m) { for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 - (m.t / SAILS.every) * Math.PI * 2; place(m.floors[i + 1], SAILS.x + Math.cos(a) * SAILS.r, SAILS.y + Math.sin(a) * SAILS.r); } },
   },
   theatre: {
-    name: 'The Travelling Stage', from: 'The Borrowed Crown', beat: 30, trick: 'The scenery changes, and the sandbags aren’t tied on.',
+    name: 'The Travelling Stage', from: 'The Borrowed Crown', beat: 24, trick: 'The scenery changes, and the sandbags aren’t tied on.',
     floors: [{ x0: -126, x1: 126, y: 0 }, ...SCENES[0].map(([x, y]) => soft(x, y, 50))],
     tick(m) {
       const { n, k } = sceneAt(m.t), going = SCENE - 70;
@@ -45,7 +45,7 @@ export const STAGES = {
     tick(m) { const { on } = signsAt(m); for (let i = 0; i < 4; i++) m.floors[i + 1].on = on.includes(i); },
   },
   roost: {
-    name: 'The Roost', from: 'The Crow King', beat: 30, trick: 'He moves the floor, and faster if he’s losing.',
+    name: 'The Roost', from: 'The Crow King', beat: 27, trick: 'He moves the floor, and faster if he’s losing.',
     floors: [{ x0: -106, x1: 106, y: 0 }, soft(-58, 48, 46), soft(58, 48, 46), soft(0, 88, 40)],
     tick(m) {
       const king = m.fighters.find((f) => f.id === 'crow'), losing = king && king.state !== 'out' && m.fighters.some((f) => f !== king && f.lives > king.lives);

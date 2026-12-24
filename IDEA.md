@@ -8,7 +8,7 @@ A platform fighter in the spirit of Super Smash Bros, drawn like [The Borrowed C
 - **A Smash Bros style game.**
 - **The same art style as The Borrowed Crown:** 16-bit characters, dithered skies, bevelled blue windows.
 - **Five characters and five stages to start with.** More over time. The five of each below are agreed.
-- It sits on the Experiments page with the bigger games, under construction.
+- It sits on the Experiments page with the bigger games, under construction until it could be played.
 
 Everything below is a suggestion.
 
@@ -61,15 +61,9 @@ Phones can manage a match against the computer with on-screen buttons, but this 
 
 ## Build order
 
-1. **One stage and two fighters:** the Tailwind fox and Mortimer, as the lightest and the heaviest. Plain ground, no tricks. Arthur plays it, and it stays at this step until hitting someone feels good.
-2. A computer opponent worth fighting.
-3. The other three fighters.
-4. The five stages and their ideas.
-5. Menus, music, sound and controllers.
-6. The one-player run.
-7. Online.
+Steps 1 to 6 of the first plan are built: fighters, a computer opponent, stages, menus, music, controllers and a one-player run. [PROGRESS.md](PROGRESS.md) has the details. Online play is the only step left.
 
-The feel matters more than the number of fighters: the small freeze when a hit lands, the shake, the trail behind someone sent flying.
+The feel matters more than the number of fighters, so the next work should come from Arthur playing it.
 
 ## Still to decide
 

@@ -1,0 +1,4 @@
+<!doctype html><title>The five stages</title><body style="margin:0;background:#222"><script type="module">
+import { drawArena } from '../arena.js'; import { newMatch, step } from '../fight.js'; import { STAGES } from '../stages.js';
+for (const [i, stage] of Object.keys(STAGES).entries()) { const c = document.createElement('canvas'); c.width = 440; c.height = 260; c.style = 'image-rendering:pixelated;width:660px;margin:4px'; document.body.append(c); const m = newMatch({ stage }); for (let k = 0; k < 700 + i * 60; k++) step(m, [0, 0]); const cam = { x: 0, y: 30 }, gy = 176; drawArena(c.getContext('2d'), { w: 440, h: 260, t: 5, cam, x: (x, d = 1) => Math.round(220 + x - cam.x * d), y: (y, d = 1) => Math.round(gy - y + cam.y * d) }, m); }
+</script>

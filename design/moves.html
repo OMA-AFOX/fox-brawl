@@ -1,0 +1,6 @@
+<!doctype html><title>Every move, with the part that hits in red</title><body style="margin:0;background:#7cc552"><canvas id="c" style="image-rendering:pixelated"></canvas><script type="module">
+import { newMatch, step, moveOf, body, LEFT, RIGHT } from '../fight.js'; import { FIGHTERS } from '../moves.js'; import { makeShow } from '../play.js'; import { ORDER } from '../sprites.js';
+const names = ['jab', 'jab2', 'side', 'dash', 'up', 'down', 'air', 'fair', 'bair', 'uair', 'dair', 'sideSp', 'upSp', 'downSp'], W = 90, H = 84, c = document.getElementById('c'), g = c.getContext('2d'), tmp = document.createElement('canvas'); c.width = names.length * W; c.height = 5 * H; c.style.width = c.width * 1.5 + 'px';
+const show = makeShow(tmp); show.size(W, H, 0.66);
+ORDER.forEach((id, y) => names.forEach((n, x) => { const mv = FIGHTERS[id].moves[n], h = mv.hits?.[0], m = newMatch({ who: [id, 'badger'], tricks: false }), f = m.fighters[0]; m.fighters[1].x = 280; m.fighters[1].state = 'out'; m.fighters[1].lives = 0; Object.assign(f, { x: 0, y: 60, floor: null, state: 'move', move: n, mt: h ? Math.ceil((h.from + h.to) / 2) : 12, face: 1 }); show.begin(m, [0, 0]); show.look(0, 66); show.draw(); show.debug(); g.drawImage(tmp, x * W, y * H); g.fillStyle = '#000'; g.font = '8px sans-serif'; g.fillText(n, x * W + 3, y * H + 9); }));
+</script>

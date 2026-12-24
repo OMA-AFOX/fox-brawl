@@ -1,22 +1,33 @@
 # Fox Brawl
 
-A platform fighter in the style of the 16-bit classics. Five fighters from five other experiments, on one small stage.
+A platform fighter in the style of the 16-bit classics. Five fighters from five other experiments, five stages, and one to four at once.
 
-**Under construction.** For now there's a title screen at [afox.im/experiments/fox-brawl](https://afox.im/experiments/fox-brawl/).
+**Play it:** https://afox.im/experiments/fox-brawl/
 
-[IDEA.md](IDEA.md) says what the game is, who's in it and what's still to decide.
+[IDEA.md](IDEA.md) says what the game is meant to be. [PROGRESS.md](PROGRESS.md) says what's done, what's next and what nobody has checked by playing.
 
 ## Files
 
 Plain HTML, CSS and JavaScript, with nothing to install or build. Run it with `npx serve .`
 
-- `sprites.js`: the fighters and their poses, drawn as rows of letters.
-- `scene.js`: the title picture: sky, stage, the five worlds and the fight.
-- `window.js`: the text window, from [The Borrowed Crown](https://github.com/OMA-AFOX/the-borrowed-crown).
-- `main.js`: the portraits and what's said about each fighter.
-- `design/logo.py`: makes the title lettering.
-- `design/sheet.html`: every pose on one page.
-- `design/thumbnail.html`: the picture for the experiments page.
+**The rules** (no pictures, sound or real time in any of these)
+- `moves.js`: every number for every fighter. The key is at the top.
+- `fight.js`: how a match works. The same buttons and seed always give the same fight.
+- `stages.js`: the floors, and the trick each stage plays.
+- `brain.js`: the computer opponent.
+
+**What you see and hear**
+- `sprites.js`: the fighters and all their poses, drawn as rows of letters.
+- `arena.js`: the five stages. `scene.js`: the title picture, and shared drawing tools.
+- `play.js`: draws a match, with the camera and effects. `window.js`: the blue windows.
+- `sound.js`: effects, and keeping the music in time. `music/tunes.py` holds the tunes, and needs [Tailwind](https://github.com/OMA-AFOX/tailwind) beside this repo to play them.
+- `input.js`: keyboards, controllers and touch. `main.js`: the menus, the Gauntlet and the clock.
+
+**Checking your work**
+- `node --test`: every move and rule.
+- `node design/simulate.mjs 60 hard`: plays 600 matches and prints who wins, how and when. Run it after changing a number.
+- `design/moves.html`: every move with the part that hits in red. `design/sheet.html`: every pose. `design/stages.html`: every stage.
+- `design/thumbnail.html`: the picture for the experiments page. `design/logo.py`: the lettering.
 
 This repo has no website of its own. [arthur-fox-consulting](https://github.com/OMA-AFOX/arthur-fox-consulting) copies the `main` branch when it's deployed.
 

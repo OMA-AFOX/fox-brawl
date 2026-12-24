@@ -262,7 +262,7 @@ export function step(m, keys) {
     const k = keys[f.i] ?? 0, pressed = k & ~f.was;
     [JUMP, ATTACK, SPECIAL].forEach((b, i) => { if (pressed & b) f.buffer[i] = BUFFER; else if (f.buffer[i]) f.buffer[i]--; });
     if (f.freeze) {
-      f.freeze--;
+      f.freeze--; if (f.floor !== null && m.floors[f.floor].on) { f.x += m.floors[f.floor].dx; f.y = m.floors[f.floor].y; }
       // As the freeze ends, leaning on the stick bends the way they fly by up to 15 degrees
       if (!f.freeze && f.aim) { f.aim = false; const dx = (k & RIGHT ? 1 : 0) - (k & LEFT ? 1 : 0), dy = (k & UP ? 1 : 0) - (k & DOWN ? 1 : 0), sp = Math.hypot(f.kx, f.ky); if (sp > 1 && (dx || dy)) { const n = Math.hypot(dx, dy), turn = (f.kx / sp) * (dy / n) - (f.ky / sp) * (dx / n), a = Math.atan2(f.ky, f.kx) + turn * 15 * RAD; f.kx = Math.cos(a) * sp; f.ky = Math.sin(a) * sp; } }
       f.was = k; continue;

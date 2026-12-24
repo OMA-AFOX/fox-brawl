@@ -1,17 +1,18 @@
 // The title picture: a scrap on a floating stage, with a piece of each fighter's own world drifting behind it. All drawn in code.
 import { INK, SIZE, FOOT, fighters } from './sprites.js';
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-const rng = (s) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822519) + 1013904223 | 0) >>> 0) / 4294967296;
+export const rng = (s) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822519) + 1013904223 | 0) >>> 0) / 4294967296;
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-const layer = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
-const R = (g, c, x, y, w, h) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
-const disc = (g, c, cx, cy, r, squash = 1) => { g.fillStyle = c; const h = Math.round(r * squash); for (let y = -h; y <= h; y++) { const w = Math.round(Math.sqrt(1 - (y / (h + 0.5)) ** 2) * r); g.fillRect(Math.round(cx - w), Math.round(cy) + y, w * 2, 1); } };
-const ring = (g, c, cx, cy, r, from, to, thick = 1) => { g.fillStyle = c; const n = Math.ceil(r * 7); for (let i = 0; i <= n; i++) { const a = from + (to - from) * i / n; g.fillRect(Math.round(cx + Math.cos(a) * r), Math.round(cy + Math.sin(a) * r), thick, thick); } };
-const clamp = (v) => Math.min(1, Math.max(0, v));
+export const layer = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+export const R = (g, c, x, y, w, h) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+export const disc = (g, c, cx, cy, r, squash = 1) => { g.fillStyle = c; const h = Math.round(r * squash); for (let y = -h; y <= h; y++) { const w = Math.round(Math.sqrt(1 - (y / (h + 0.5)) ** 2) * r); g.fillRect(Math.round(cx - w), Math.round(cy) + y, w * 2, 1); } };
+export const ring = (g, c, cx, cy, r, from, to, thick = 1) => { g.fillStyle = c; const n = Math.ceil(r * 7); for (let i = 0; i <= n; i++) { const a = from + (to - from) * i / n; g.fillRect(Math.round(cx + Math.cos(a) * r), Math.round(cy + Math.sin(a) * r), thick, thick); } };
+export const clamp = (v) => Math.min(1, Math.max(0, v));
 export const cast = fighters();
 
-function sky(g, w, h) {
-  const stops = [[0, '#2b56c4'], [0.3, '#4a93e6'], [0.58, '#8fd0f2'], [0.78, '#ffe2b0'], [0.92, '#ffb98a'], [1, '#f58f9a']].map(([p, c]) => [p, hex(c)]);
+const DUSK = [[0, '#2b56c4'], [0.3, '#4a93e6'], [0.58, '#8fd0f2'], [0.78, '#ffe2b0'], [0.92, '#ffb98a'], [1, '#f58f9a']];
+export function sky(g, w, h, colours = DUSK) {
+  const stops = colours.map(([p, c]) => [p, hex(c)]);
   const img = g.createImageData(w, h), steps = 30;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const p = clamp(Math.floor((y / h) * steps + BAYER[(y & 3) * 4 + (x & 3)] / 16) / steps);
@@ -22,17 +23,17 @@ function sky(g, w, h) {
   }
   g.putImageData(img, 0, 0);
 }
-function cloud(seed, w) {
+export function cloud(seed, w, [low, mid, top] = ['#f0b7c0', '#ffe9dc', '#ffffff']) {
   const m = Math.round(w * 0.16), h = Math.round(w * 0.42), [c, g] = layer(w + m * 2, h + 8), r = rng(seed), puffs = [];
   for (let i = 0; i < 9; i++) { const x = (i + 0.5) / 9; puffs.push([m + x * w, h - 2, Math.round((0.03 + 0.2 * Math.sin(x * Math.PI) + r() * 0.05) * w * 0.75)]); }
-  puffs.forEach(([x, y, q]) => disc(g, '#f0b7c0', x, y - q * 0.55 + 2, q));
-  puffs.forEach(([x, y, q]) => disc(g, '#ffe9dc', x, y - q * 0.62, q));
-  puffs.forEach(([x, y, q]) => disc(g, '#ffffff', x + 1, y - q * 0.75 - 1, Math.round(q * 0.78)));
+  puffs.forEach(([x, y, q]) => disc(g, low, x, y - q * 0.55 + 2, q));
+  puffs.forEach(([x, y, q]) => disc(g, mid, x, y - q * 0.62, q));
+  puffs.forEach(([x, y, q]) => disc(g, top, x + 1, y - q * 0.75 - 1, Math.round(q * 0.78)));
   g.clearRect(0, h - 1, w + m * 2, 9);
   return c;
 }
 /** A lump of rock hanging in the air, flat on top. `cx`, `y` is the middle of the top edge */
-function rock(g, cx, y, w, depth, [light, mid, dark], seed) {
+export function rock(g, cx, y, w, depth, [light, mid, dark], seed) {
   const r = rng(seed), edge = [];
   for (let x = 0; x < w; x++) { const u = Math.abs((x + 0.5) / w * 2 - 1); edge.push(Math.round(5 + depth * (1 - u ** 1.7) * (0.72 + 0.28 * Math.abs(Math.sin(x * 0.19 + seed))) + Math.sin(x * 0.7) * 1.2)); }
   const x0 = Math.round(cx - w / 2);
@@ -40,13 +41,13 @@ function rock(g, cx, y, w, depth, [light, mid, dark], seed) {
   edge.forEach((d, x) => { if (!x || x === w - 1) return; const u = x / w; R(g, u < 0.3 ? light : u < 0.72 ? mid : dark, x0 + x, y, 1, d); R(g, dark, x0 + x, y + d * 0.72, 1, d * 0.28); });
   for (let i = 0; i < w * depth / 60; i++) { const x = 3 + r() * (w - 10), d = edge[x | 0], yy = y + 6 + r() * (d - 12); if (d > 14) { R(g, dark, x0 + x, yy + 1, 5, 1); R(g, light, x0 + x, yy, 4, 1); } }
 }
-function turf(g, cx, y, w, colours = ['#93d65c', '#63b54a', '#3f8a45'], seed = 1) {
+export function turf(g, cx, y, w, colours = ['#93d65c', '#63b54a', '#3f8a45'], seed = 1) {
   const r = rng(seed), x0 = Math.round(cx - w / 2);
   R(g, INK, x0 - 1, y - 1, w + 2, 6); R(g, colours[1], x0, y, w, 5); R(g, colours[0], x0, y, w, 2);
   for (let x = 0; x < w; x += 3) { const d = 1 + (r() * 4 | 0); R(g, INK, x0 + x, y + 5, 3, d + 1); R(g, colours[1], x0 + x, y + 4, 3, d); R(g, colours[2], x0 + x + 2, y + 4, 1, d); }
 }
 const mist = (c, colour, a) => { const g = c.getContext('2d'); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = a; g.fillStyle = colour; g.fillRect(0, 0, c.width, c.height); return c; };
-const STONE = ['#c99a78', '#a8745e', '#7a4d50'];
+export const STONE = ['#c99a78', '#a8745e', '#7a4d50'];
 
 /** The five worlds. Each is 84 by 84 with its ground at 50 */
 const WORLDS = {
@@ -84,7 +85,7 @@ const WORLDS = {
     R(g, INK, 41, 1, 1, 9); R(g, '#e23b50', 42, 1, 8, 4);
   },
 };
-const worlds = Object.fromEntries(Object.entries(WORLDS).map(([id, paint]) => { const [c, g] = layer(84, 84); paint(g); return [id, mist(c, '#bfe0f5', 0.16)]; }));
+export const worlds = Object.fromEntries(Object.entries(WORLDS).map(([id, paint]) => { const [c, g] = layer(84, 84); paint(g); return [id, mist(c, '#bfe0f5', 0.16)]; }));
 
 function stage(w) {
   const [c, g] = layer(w + 8, 84), cx = w / 2 + 4, r = rng(4);
@@ -92,7 +93,7 @@ function stage(w) {
   for (let i = 0; i < w / 11; i++) { const x = 8 + r() * (w - 12) | 0, col = ['#ffffff', '#ffd23f', '#f27c9b', '#b07be0'][i % 4]; R(g, '#3f8a45', x, 8, 1, 3); R(g, col, x - 1, 7, 3, 1); R(g, col, x, 6, 1, 3); }
   return c;
 }
-function ledge(w) {
+export function ledge(w) {
   const [c, g] = layer(w + 4, 16); R(g, INK, 1, 3, w + 2, 8); R(g, '#e8ae68', 2, 4, w, 2); R(g, '#c98a4b', 2, 6, w, 2); R(g, '#8f5836', 2, 8, w, 2);
   for (let x = 12; x < w; x += 12) R(g, '#7a4a30', x, 6, 1, 4);
   for (const x of [6, w - 5]) { R(g, INK, x - 1, 2, 5, 11); R(g, '#ffd23f', x, 3, 3, 9); R(g, '#c9851f', x + 2, 3, 1, 9); }

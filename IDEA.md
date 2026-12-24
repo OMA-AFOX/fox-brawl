@@ -13,7 +13,7 @@ Everything below is a suggestion, including the name.
 
 ## The idea in one paragraph
 
-Arthur treats his games as parallel realities that share a villain. This is where they collide. Each fighter comes from a different game and brings a piece of their world with them, so every new game he makes can add a fighter and a stage.
+Arthur treats his games as parallel realities that share a villain. This is where they collide. Each fighter comes from a different one, or from the Teeth & Neon album, and brings a piece of their world with them, so every new game he makes can add a fighter and a stage.
 
 ## How it plays
 

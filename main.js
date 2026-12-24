@@ -26,7 +26,7 @@ $('picks').onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key
 function choose(id) {
   chosen = id;
   picks.forEach((b, i) => b.setAttribute('aria-pressed', String(ORDER[i] === id)));
-  const [name, line, home] = FIGHTERS[id] ?? ['Under construction', 'Five fighters from five games, and one small stage to knock each other off.', null];
+  const [name, line, home] = FIGHTERS[id] ?? ['Under construction', 'Five fighters from five worlds, and one small stage to knock each other off.', null];
   $('name').textContent = name; $('line').textContent = line; $('home').textContent = home ? `Home: ${home}.` : 'Pick a fighter to meet them.';
   paint(STILL);
 }

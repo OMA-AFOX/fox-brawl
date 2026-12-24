@@ -1,0 +1,2 @@
+<!doctype html><title>Every pose</title><body style="margin:0;background:#7cc552"><canvas id="c" width="336" height="280" style="image-rendering:pixelated;width:1344px"></canvas>
+<script type="module">import { fighters, SIZE } from '../sprites.js'; const g = document.getElementById('c').getContext('2d'); Object.values(fighters()).forEach((p, y) => Object.values(p).forEach((img, x) => g.drawImage(img, x * SIZE, y * SIZE)));</script>

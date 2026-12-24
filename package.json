@@ -1,0 +1,1 @@
+{ "name": "rumpus", "private": true, "type": "module", "scripts": { "start": "npx serve ." } }

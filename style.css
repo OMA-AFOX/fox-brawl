@@ -1,0 +1,22 @@
+@font-face { font-family: 'Jersey 10'; src: url(./jersey-10.woff2) format('woff2'); }
+/* --px is one pixel of the picture. main.js sets it, so everything lines up with the art. */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; }
+body { --px: 3px; --text: 27px; background: #4a93e6; color: #fffaf0; font: var(--text)/1 'Jersey 10', ui-monospace, monospace; }
+#stage { position: fixed; left: 0; top: 0; image-rendering: pixelated; }
+h1 { position: fixed; left: 0; right: 0; top: var(--logo, 4%); margin: 0; text-align: center; pointer-events: none; font-size: 0; }
+h1 img { image-rendering: pixelated; }
+.home { position: fixed; z-index: 2; top: max(14px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left)); padding: 6px 12px 8px; background: #fff1d6; color: #1c1530; font-size: 21px; line-height: 1; text-decoration: none; box-shadow: 0 0 0 2px #1c1530; }
+.home:hover { background: #ffd23f; }
+.window { position: fixed; left: 50%; bottom: max(calc(var(--px) * 5), env(safe-area-inset-bottom)); translate: -50% 0; padding: calc(var(--px) * 7) calc(var(--px) * 9); background-size: 100% 100%; image-rendering: pixelated; text-shadow: var(--px) var(--px) 0 #0b0820; }
+#picks { display: grid; grid-template-columns: repeat(5, 1fr); gap: calc(var(--px) * 3); }
+button { all: unset; box-sizing: border-box; cursor: pointer; position: relative; height: calc(var(--px) * 37); overflow: hidden; background: #0d0f4a80; box-shadow: inset 0 0 0 var(--px) #6d7096; }
+button canvas { position: absolute; left: 50%; top: 0; translate: -50% 0; width: calc(var(--px) * 34); image-rendering: pixelated; }
+button span { position: absolute; right: calc(var(--px) * 3); bottom: calc(var(--px) * 1); }
+button:hover { background: #5b63c9; }
+button[aria-pressed='true'] { background: #5b63c9; box-shadow: inset 0 0 0 calc(var(--px) * 1) #ffd23f; }
+button:focus-visible { outline: calc(var(--px) * 1) solid #fffaf0; }
+#words { padding-top: calc(var(--px) * 3); }
+#name { font-weight: 400; color: #ffe173; }
+p { margin: 0; text-wrap: pretty; }
+#home { color: #c9cdf0; }

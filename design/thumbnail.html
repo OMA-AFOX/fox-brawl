@@ -1,0 +1,3 @@
+<!doctype html><title>Thumbnail</title><!-- Open at 1200 by 800 and take a screenshot. That's the picture on the experiments page. -->
+<body style="margin:0;overflow:hidden"><canvas id="c" style="image-rendering:pixelated;display:block;width:1200px"></canvas><img src="../logo.png" style="position:fixed;top:18px;left:322.5px;width:555px;image-rendering:pixelated">
+<script type="module">import { makeScene } from '../scene.js'; const c = document.getElementById('c'), s = makeScene(c); s.size(400, 267, 56); s.draw(+(new URLSearchParams(location.search).get('t') ?? 254.25));</script>

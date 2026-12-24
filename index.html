@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Rumpus</title>
+    <meta name="description" content="A platform fighter with characters from the other experiments, all on one small stage. Under construction." />
+    <meta name="theme-color" content="#2b56c4" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="preload" href="./jersey-10.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <canvas id="stage" role="img" aria-label="Five pixel-art fighters on a floating island. A badger with a mallet knocks a fox into the air, and she glides back on her tail. A white fox swings a sword at a crow in a crown, and a red fox sings from a ledge."></canvas>
+    <a class="home" href="../">← Experiments</a>
+    <h1><img src="./logo.png" alt="Rumpus" /></h1>
+    <main id="box" class="window">
+      <div id="picks" role="group" aria-label="Fighters"></div>
+      <div id="words" aria-live="polite"><b id="name"></b><p id="line"></p><p id="home"></p></div>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

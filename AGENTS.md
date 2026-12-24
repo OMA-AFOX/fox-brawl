@@ -1,0 +1,5 @@
+Read `IDEA.md` first. Only the "Decided by Arthur" part is settled. The rest is a suggestion, so check with him before building on it. No game has been built beyond the title screen.
+
+The fighters belong to other games, each with its own repo and often its own chat. Match how they look and behave there, and don't change those repos from here. The Borrowed Crown and Foxglove have endings and secrets that mustn't be given away on screen.
+
+Another AI may also be working here, so fetch before you start, and never force push.

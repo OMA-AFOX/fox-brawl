@@ -1,1 +1,1 @@
-{ "name": "rumpus", "private": true, "type": "module", "scripts": { "start": "npx serve ." } }
+{ "name": "fox-brawl", "private": true, "type": "module", "scripts": { "start": "npx serve ." } }

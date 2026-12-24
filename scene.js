@@ -110,7 +110,7 @@ export function makeScene(canvas) {
     w = canvas.width = W; h = canvas.height = H; base = H - floor; sw = Math.min(236, W - 18);
     [back] = [layer(w, h)].map(([c, q]) => (sky(q, w, h), c)); ground = stage(sw); left = ledge(Math.round(sw * 0.24)); right = ledge(Math.round(sw * 0.22));
     spots = w > 330
-      ? { tailwind: [-0.41, 0.72], foxglove: [-0.3, 0.29], roost: [0.02, 0.62], crown: [0.31, 0.31], neon: [0.42, 0.74] }
+      ? { tailwind: [-0.41, 0.76], foxglove: [-0.39, 0.37], roost: [0.02, 0.62], crown: [0.39, 0.32], neon: [0.42, 0.74] }
       : { tailwind: [-0.47, 0.76], neon: [0.47, 0.74], roost: [0, 0.67], foxglove: [-0.31, 0.5], crown: [0.31, 0.49] };
   };
   const put = (img, x, y, right = false, turn = 0) => {

@@ -1,8 +1,8 @@
-# Rumpus
+# Fox Brawl
 
 A platform fighter in the style of the 16-bit classics. Five fighters from five other experiments, on one small stage.
 
-**Under construction.** For now there's a title screen at [afox.im/experiments/rumpus](https://afox.im/experiments/rumpus/).
+**Under construction.** For now there's a title screen at [afox.im/experiments/fox-brawl](https://afox.im/experiments/fox-brawl/).
 
 [IDEA.md](IDEA.md) says what the game is, who's in it and what's still to decide.
 

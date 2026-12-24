@@ -1,15 +1,16 @@
-# Rumpus: the rough idea
+# Fox Brawl: the rough idea
 
 A platform fighter in the spirit of Super Smash Bros, drawn like [The Borrowed Crown](https://github.com/OMA-AFOX/the-borrowed-crown).
 
 ## Decided by Arthur (December 2026)
 
+- It's called **Fox Brawl**.
 - **A Smash Bros style game.**
 - **The same art style as The Borrowed Crown:** 16-bit characters, dithered skies, bevelled blue windows.
-- **Five characters and five stages to start with.** More over time.
+- **Five characters and five stages to start with.** More over time. The five of each below are agreed.
 - It sits on the Experiments page with the bigger games, under construction.
 
-Everything below is a suggestion, including the name.
+Everything below is a suggestion.
 
 ## The idea in one paragraph
 
@@ -72,7 +73,6 @@ The feel matters more than the number of fighters: the small freeze when a hit l
 
 ## Still to decide
 
-- Is Rumpus the right name?
-- Are these the right five? Mortimer is here because the group needed someone heavy, which leaves out Tam.
+- Should Tam join as the sixth?
 - Should the Souldier be a hidden fighter? He's Arthur's own character, so that's his call.
 - Is playing online wanted at all?

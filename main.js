@@ -37,7 +37,7 @@ const paint = (t) => {
 // Whole pixels only, so the art stays sharp on every screen
 function fit() {
   const dpr = devicePixelRatio || 1, W = innerWidth * dpr, H = innerHeight * dpr, tall = innerHeight >= innerWidth;
-  const s = Math.max(1, Math.floor(Math.min(W / (tall ? 194 : 380), H / 268)));
+  const s = Math.max(1, Math.floor(Math.min(W / (tall ? 194 : 380), H / (tall ? 345 : 268))));
   px = s / dpr; const w = Math.ceil(W / s), h = Math.ceil(H / s), text = Math.max(16, px * 9);
   root.setProperty('--px', `${px}px`); root.setProperty('--text', `${text}px`);
   const bw = Math.min(w - 8, 268), bh = Math.ceil(CROP[1] + 17 + (text * (tall ? 4.9 : 4)) / px);

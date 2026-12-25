@@ -6,6 +6,8 @@ It's drawn in the game's own pixels: 400 x 267, shown three times the size. The 
 
 **Hidden on it:** something from each fighter's own game. A golden feather (Tailwind), a teaspoon and the windmill (Foxglove), Mercy the goose (The Borrowed Crown), and Juno's notes.
 
+**A second idea,** made after Arthur said the four Core covers looked too alike (25 December 2026): `arena.html`, the whole arena from a distance. It uses the game's own sprites. Not on the site unless he picks it.
+
 **Making it again** (Python 3.13 with `bpy scipy scikit-image pillow`, from this folder)
 1. `python cast.py .6` for a quick look, or `python cast.py 1`: 8 minutes. The working file goes in `/tmp/s`, so make that folder first. Then `python ink.py figures.png`.
 2. `cover.html` adds the background, and `cover.py` photographs it.

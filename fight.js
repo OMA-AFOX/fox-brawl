@@ -4,19 +4,19 @@
 import { FIGHTERS, WAVE } from './moves.js';
 import { EDGE, STAGES } from './stages.js';
 export const LEFT = 1, RIGHT = 2, UP = 4, DOWN = 8, JUMP = 16, ATTACK = 32, SPECIAL = 64, SHIELD = 128;
-export const BUFFER = 7, SHIELD_MAX = 50, HANG = 21; // HANG is how far below the ledge the feet are
+export const BUFFER = 7, SHIELD_MAX = 50, LEDGE_LOCK = 50; // being hit stops you catching a ledge for a moment
 const RAD = Math.PI / 180;
 const approach = (v, to, by) => (v < to ? Math.min(to, v + by) : Math.max(to, v - by));
 
 /** `who` is two to four fighters. `tricks` turns on what makes each stage different */
 export function newMatch({ who = ['glider', 'badger'], lives = 3, seed = 1, practice = false, stage = 'island', tricks = true } = {}) {
   const plan = STAGES[stage], floors = plan.floors.map((fl) => ({ on: true, dx: 0, dy: 0, ...fl })), half = floors[0].x1;
-  const starts = who.map((_, i) => (who.length === 2 ? [-60, 60] : who.length === 3 ? [-78, 78, 0] : [-84, 84, -28, 28])[i]);
+  const starts = who.map((_, i) => (who.length === 2 ? [-70, 70] : who.length === 3 ? [-92, 92, 0] : [-100, 100, -34, 34])[i]);
   return {
     t: 0, seed, practice, stage, tricks, floors, starts, wind: 0, beat: plan.beat, half, over: null, places: [], shots: [], events: [], fighters: who.map((id, i) => ({
       id, i, x: starts[i], y: 0, vx: 0, vy: 0, kx: 0, ky: 0, face: starts[i] > 0 ? -1 : 1, floor: 0, state: 'stand', t: 0, move: null, mt: 0, struck: 0, charge: 0,
       damage: 0, lives, jumps: FIGHTERS[id].flaps ?? 1, glide: FIGHTERS[id].glide, used: 0, dodged: false, shield: SHIELD_MAX, stun: 0, freeze: 0, safe: 0, drop: 0, grabs: 0, side: 0, fast: false,
-      was: 0, buffer: [0, 0, 0], combo: 0, last: -999, dealt: 0, outs: 0, falls: 0, by: null, el: 0, loot: null, loots: 0,
+      was: 0, buffer: [0, 0, 0], combo: 0, last: -999, dealt: 0, outs: 0, falls: 0, by: null, el: 0, slip: 0, loot: null, loots: 0,
     })),
   };
 }
@@ -141,7 +141,8 @@ function motion(m, f, keys) {
       if (gliding !== !!f.gliding) { f.gliding = !!gliding; if (gliding) say(m, 'glide', f); }
       if (!gliding) f.vy = f.fast ? -me.fast : Math.max(-me.fall, f.vy - me.gravity);
       if (mv?.fallSlow) f.vy = Math.max(-0.9, f.vy);
-      if (f.state !== 'dodge') f.vx = x ? approach(f.vx, x * me.air * (gliding ? 1.12 : f.state === 'helpless' ? 0.8 : 1), me.airAccel) : approach(f.vx, 0, 0.025);
+      if (f.state !== 'dodge' && Math.abs(f.vx) > me.air * 1.15) f.vx -= Math.sign(f.vx) * 0.2; // a dash through the air runs out
+      else if (f.state !== 'dodge') f.vx = x ? approach(f.vx, x * me.air * (gliding ? 1.12 : f.state === 'helpless' ? 0.8 : 1), me.airAccel) : approach(f.vx, 0, 0.06);
     }
     if (m.wind) f.x += m.wind * (f.gliding ? 1.7 : 1);
     f.x += f.vx; f.y += f.vy;
@@ -168,10 +169,10 @@ function collide(m, f, before) {
     if (f.y < 0 && f.y > -60 && f.x > x0 + slope - half && f.x < x1 - slope + half) { const left = f.x < (x0 + x1) / 2; f.x = left ? x0 + slope - half : x1 - slope + half; if (f.state === 'hurt') f.kx *= -0.6; else if (Math.sign(f.vx) === (left ? 1 : -1)) f.vx = 0; }
     // Catching the ledge
     const mv = moveOf(f), can = f.state === 'air' || f.state === 'helpless' || (f.state === 'move' && mv.once && f.mt > (mv.lift?.[0] ?? 20) + 8);
-    if (can && !f.drop && f.vy < 1 && f.grabs < 4 && !(f.was & DOWN)) for (const [ex, dir] of [[x0, 1], [x1, -1]]) {
+    if (can && !f.drop && !f.slip && f.vy < 1 && f.grabs < 4 && !(f.was & DOWN)) for (const [ex, dir] of [[x0, 1], [x1, -1]]) {
       const out = (ex - f.x) * dir;
       if (out > -2 && out < 15 && f.y < 2 && f.y > -32 && !m.fighters.some((o) => o !== f && o.state === 'hang' && o.face === dir)) {
-        f.face = dir; f.x = ex - dir * 6; f.y = -HANG; f.vx = f.vy = 0; f.move = null; f.used = 0; f.dodged = false; refill(f); f.fast = false; f.safe = f.grabs ? 6 : 34; f.grabs++; set(f, 'hang'); say(m, 'grab', f); return;
+        f.face = dir; f.x = ex - dir * 6; f.y = 3 - FIGHTERS[f.id].h; f.vx = f.vy = 0; f.move = null; f.used = 0; f.dodged = false; refill(f); f.fast = false; f.safe = f.grabs ? 6 : 34; f.grabs++; set(f, 'hang'); say(m, 'grab', f); return;
       }
     }
   }
@@ -182,6 +183,7 @@ export function boxOf(f, h) { const x = f.face > 0 ? f.x + h.x : f.x - h.x - h.w
 
 function strike(m, by, to, h, face, power, at, shot) {
   const beat = by && FIGHTERS[by.id].beat && (shot ? shot.loud : onBeat(m)); if (beat) power *= FIGHTERS[by.id].beat;
+  const tip = h.tip && by && !shot && Math.abs(to.x - by.x) - FIGHTERS[to.id].w / 2 >= h.tip - 6; if (h.tip) power *= tip ? 1.3 : 0.85;
   const dmg = h.dmg * power, mid = { x: (Math.max(at.x0, to.x - 8) + Math.min(at.x1, to.x + 8)) / 2, y: (Math.max(at.y0, to.y) + Math.min(at.y1, to.y + 24)) / 2 };
   const ward = to.state === 'move' && moveOf(to).counter;
   if (ward && by && to.mt >= ward[0] && to.mt <= ward[1]) { // Stand Firm: the harder you hit it, the harder it comes back
@@ -195,15 +197,16 @@ function strike(m, by, to, h, face, power, at, shot) {
   }
   const me = FIGHTERS[to.id], old = to.move && moveOf(to), tough = to.state === 'move' && old?.armour && to.mt >= old.armour[0] && to.mt <= old.armour[1];
   to.damage = Math.min(999, to.damage + dmg); if (by) { by.dealt += dmg; to.by = by.i; to.byAt = m.t; }
-  if (h.steal) { const theirs = FIGHTERS[to.id].moves.sp, got = theirs.shot ?? theirs.shots[to.el]; if (got.kind !== 'card') { by.loot = got; by.loots = 3; say(m, 'steal', by, { kind: got.kind }); } }
-  const p = to.damage, kb = ((p / 10 + (p * dmg) / 20) * (200 / (me.weight + 100)) * 1.55 + 18) * (h.growth / 100) + h.base;
+  if (h.steal) { const theirs = FIGHTERS[to.id].moves.sp, got = theirs.shot ?? theirs.shots[to.el]; if (got.kind !== 'card') { by.loot = { ...got, dmg: got.dmg * FIGHTERS[by.id].thief, base: got.base * 1.12, growth: got.growth * 1.2, stolen: true }; by.loots = 4; say(m, 'steal', by, { kind: got.kind }); } }
+  const p = to.damage, kb = ((p / 10 + (p * dmg) / 20) * (200 / (me.weight + 100)) * 1.55 + 18) * (h.growth / 100) * (tip ? 1.12 : 1) + h.base;
   const lag = Math.min(16, Math.floor(dmg * 0.42 + 4 + (kb > 110 ? 4 : 0)));
   to.freeze = lag; if (!shot && by) by.freeze = lag;
   if (by) { if (m.t - to.last < 50) by.combo++; else by.combo = 1; }
-  say(m, 'hit', to, { at: mid, dmg, kb, combo: by?.combo ?? 1, by: by?.i ?? null, shot: !!shot, kind: shot?.kind, beat });
+  say(m, 'hit', to, { at: mid, dmg, kb, combo: by?.combo ?? 1, by: by?.i ?? null, shot: !!shot, kind: shot?.kind, beat, tip });
   if (tough && kb < 95) return;
   let a = h.angle; if (a === 270 || a === 290) { if (to.floor !== null) a = 80; }
   const speed = kb * 0.061, cos = Math.cos(a * RAD) * face, sin = Math.sin(a * RAD);
+  to.slip = LEDGE_LOCK; to.used = 0; // like Smash, being hit gives back the move you get home with
   to.move = null; to.fast = false; to.vx = 0; to.vy = 0; to.kx = cos * speed; to.ky = sin * speed; to.stun = Math.floor(kb * 0.38) + (h.numb ?? 0); to.aim = true; to.face = -face; to.gliding = false; to.launched = kb > 78;
   if (to.floor !== null && (sin > 0.05 || kb > 50)) { leave(to); to.y += 1; }
   set(to, 'hurt'); to.last = m.t; if (to.floor !== null) { to.lag = Math.max(8, to.stun); }
@@ -246,7 +249,7 @@ function knockout(m, f) {
   const high = f.y > top && (f.state === 'hurt' || f.y > top + 60);
   if (Math.abs(f.x) < side && f.y > bottom && !high) return;
   const by = f.by !== null && m.t - f.byAt < 420 ? f.by : null; if (by !== null) m.fighters[by].outs++; f.falls++;
-  say(m, 'out', f, { by, damage: f.damage }); Object.assign(f, { vx: 0, vy: 0, kx: 0, ky: 0, move: null, floor: null, stun: 0, freeze: 0, by: null, gliding: false, loot: null });
+  say(m, 'out', f, { by, damage: f.damage }); Object.assign(f, { vx: 0, vy: 0, kx: 0, ky: 0, move: null, floor: null, stun: 0, freeze: 0, by: null, gliding: false, loot: null, slip: 0 });
   if (!m.practice) f.lives--;
   if (f.lives <= 0) {
     set(f, 'out'); m.places.unshift(f.i); const left = m.fighters.filter((o) => o.lives > 0);
@@ -267,7 +270,7 @@ export function step(m, keys) {
       if (!f.freeze && f.aim) { f.aim = false; const dx = (k & RIGHT ? 1 : 0) - (k & LEFT ? 1 : 0), dy = (k & UP ? 1 : 0) - (k & DOWN ? 1 : 0), sp = Math.hypot(f.kx, f.ky); if (sp > 1 && (dx || dy)) { const n = Math.hypot(dx, dy), turn = (f.kx / sp) * (dy / n) - (f.ky / sp) * (dx / n), a = Math.atan2(f.ky, f.kx) + turn * 15 * RAD; f.kx = Math.cos(a) * sp; f.ky = Math.sin(a) * sp; } }
       f.was = k; continue;
     }
-    f.t++; if (f.safe) f.safe--; if (f.drop) f.drop--;
+    f.t++; if (f.safe) f.safe--; if (f.drop) f.drop--; if (f.slip) f.slip--;
     if (f.state === 'shield') { f.shield -= 0.14; if (f.shield <= 0) { f.shield = 0; f.lag = 150; set(f, 'broken'); say(m, 'break', f); } } else if (f.shield < SHIELD_MAX) f.shield = Math.min(SHIELD_MAX, f.shield + 0.07);
     control(m, f, k); f.was = k;
     if (f.state === 'move') { const mv = moveOf(f), held = mv.charge && f.mt === mv.charge && f.charge && f.charge < 60 && k & ATTACK; if (!held) f.mt++; const own = mv.shot ?? mv.shots?.[f.el]; if (!held && own && f.mt === own.at) {
@@ -284,7 +287,7 @@ export function step(m, keys) {
     collide(m, f, before);
   }
   // Two bodies on the same spot ease apart
-  for (const a of m.fighters) for (const b of m.fighters) if (a.i < b.i && a.floor !== null && a.floor === b.floor && !a.freeze && !b.freeze && Math.abs(a.x - b.x) < 11 && !a.safe && !b.safe) { const d = a.x === b.x ? 1 : Math.sign(a.x - b.x), fl = m.floors[a.floor]; for (const [f, s] of [[a, d], [b, -d]]) f.x = Math.max(fl.x0, Math.min(fl.x1, f.x + s * 0.45)); }
+  for (const a of m.fighters) for (const b of m.fighters) if (a.i < b.i && a.floor !== null && a.floor === b.floor && !a.freeze && !b.freeze && Math.abs(a.x - b.x) < (FIGHTERS[a.id].w + FIGHTERS[b.id].w) * 0.42 && !a.safe && !b.safe) { const d = a.x === b.x ? 1 : Math.sign(a.x - b.x), fl = m.floors[a.floor]; for (const [f, s] of [[a, d], [b, -d]]) f.x = Math.max(fl.x0, Math.min(fl.x1, f.x + s * 0.45)); }
   hits(m);
   for (const f of m.fighters) knockout(m, f);
   return m;

@@ -6,16 +6,16 @@ import { TINT, makeShow } from './play.js';
 import { drawArena } from './arena.js';
 import { cast, damage, makeScene } from './scene.js';
 import { duck, follow, isQuiet, load, music, mute, pauseAll, sound, wake } from './sound.js';
-import { ORDER, SIZE, outfit } from './sprites.js';
+import { FOOT, ORDER, outfit } from './sprites.js';
 import { STAGES } from './stages.js';
 import { frame } from './window.js';
 
 const PEOPLE = {
-  glider: { name: 'The Tailwind fox', short: 'Tailwind fox', line: 'Light and quick, and very hard to get rid of. Hold jump on the way down and she glides back on her tail.', home: 'island' },
-  knight: { name: 'The Foxglove fox', short: 'Foxglove fox', line: 'A sword with a long reach, and a tail dipped in fire, then water, then static. The spark on it shows which is next.', home: 'valley' },
-  badger: { name: 'Mortimer', short: 'Mortimer', line: 'Slow, heavy, and he brought his own mallet. From The Borrowed Crown.', home: 'theatre' },
-  singer: { name: 'Juno', short: 'Juno', line: 'Lead singer of Teeth & Neon. Her hits are stronger on the beat, so listen to the music.', home: 'rooftops' },
-  crow: { name: 'The Crow King', short: 'Crow King', line: 'Five jumps, a pocketful of marked cards, and Finders Keepers, which steals your special move.', home: 'roost' },
+  glider: { name: 'The Tailwind fox', short: 'Tailwind fox', line: 'Tiny, quick and light. Lots of small hits, then chase them out over the edge and hold jump to glide home.', home: 'island' },
+  knight: { name: 'The Foxglove fox', short: 'Foxglove fox', line: 'Keep your distance: the tip of the sword hits far harder than the rest of it. Her tail is dipped in fire, then water, then static.', home: 'valley' },
+  badger: { name: 'Mortimer', short: 'Mortimer', line: 'Slow, huge, and he brought his own mallet. He swings straight through a hit when he flashes, but he’s poor at getting back.', home: 'theatre' },
+  singer: { name: 'Juno', short: 'Juno', line: 'Fill the stage with notes and speakers. The ring at her feet turns gold on the beat, and that’s when she hits hardest.', home: 'rooftops' },
+  crow: { name: 'The Crow King', short: 'Crow King', line: 'Five jumps, and nothing special until he uses Finders Keepers. That steals your special move, and he’s better at it than you.', home: 'roost' },
 };
 const KINDS = { you: 'You', two: 'Player 2', easy: 'Easy', normal: 'Normal', hard: 'Hard', bag: 'Punchbag', off: 'Nobody' };
 const $ = (id) => document.getElementById(id), root = document.body, canvas = $('stage');
@@ -44,8 +44,8 @@ addEventListener('resize', fit);
 function go(to) { screen = to; root.dataset.screen = to; $('note').hidden = true; $('note').replaceChildren(); $('shout').textContent = ''; fit(); }
 
 // ---- Pictures of fighters
-const portrait = (id, coat = 0) => { const c = document.createElement('canvas'); c.width = 34; c.height = 37; c.getContext('2d').drawImage(outfit(id, coat).front, -(SIZE - 34) / 2, -15); return c; };
-const face = (id, coat) => { const c = document.createElement('canvas'); c.width = 18; c.height = 16; c.getContext('2d').drawImage(outfit(id, coat).front, -23, -(id === 'crow' ? 24 : 22)); return c; };
+const portrait = (id, coat = 0) => { const c = document.createElement('canvas'); c.width = 40; c.height = 37; c.getContext('2d').drawImage(outfit(id, coat).front, 17 - FOOT[0], 35 - FOOT[1]); return c; };
+const HEAD = { glider: 20, knight: 30, badger: 28, singer: 31, crow: 32 }, face = (id, coat) => { const c = document.createElement('canvas'); c.width = 18; c.height = 16; c.getContext('2d').drawImage(outfit(id, coat).front, 9 - FOOT[0], HEAD[id] - FOOT[1]); return c; };
 
 // ---- The title
 const numbers = {};
@@ -176,7 +176,7 @@ const controls = (two) => (two ? el('table', { class: 'keys' }, ...HELP.two.map(
 function openHelp() {
   go('help'); $('select').hidden = true; const note = $('note');
   note.replaceChildren(el('h2', { textContent: 'How to play' }), el('p', { textContent: 'Knock the others off the stage. The more hurt someone is, the further they fly.' }), controls(false),
-    el('ul', {}, ...['Every move changes with the direction you hold.', 'Hold attack on the ground to charge a stronger hit.', 'Falling? Jump again, then up and special. Catch the edge if you can reach it.', 'Shield and a direction rolls. Shield in the air dodges.', 'A controller works too, and is better.'].map((t) => el('li', { textContent: t }))),
+    el('ul', {}, ...['Every move changes with the direction you hold.', 'Hold attack on the ground to charge a stronger hit.', 'Falling? Jump again, then up and special. Catch the edge if you can reach it.', 'Send them sideways, then jump out and stop them getting back. A hit makes them miss the edge for a moment.', 'Shield and a direction rolls. Shield in the air dodges.', 'A controller works too, and is better.'].map((t) => el('li', { textContent: t }))),
     el('footer', {}, el('button', { type: 'button', class: 'go', textContent: 'Right then', onclick: () => { sound('back'); go('title'); meet(met); $('ways').children[0].focus(); } })));
   note.hidden = false; dress(note); note.querySelector('.go').focus();
 }

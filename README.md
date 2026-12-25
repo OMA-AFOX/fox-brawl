@@ -17,7 +17,7 @@ Plain HTML, CSS and JavaScript, with nothing to install or build. Run it with `n
 - `brain.js`: the computer opponent.
 
 **What you see and hear**
-- `sprites.js`: the fighters and all their poses, drawn as rows of letters.
+- `sprites.js`: the fighters and all their poses, built from rows of letters, with arms, legs and tails drawn from points, so everyone can be a different size.
 - `arena.js`: the five stages. `scene.js`: the title picture, and shared drawing tools.
 - `play.js`: draws a match, with the camera and effects. `window.js`: the blue windows.
 - `sound.js`: effects, and keeping the music in time. `music/tunes.py` holds the tunes, and needs [Tailwind](https://github.com/OMA-AFOX/tailwind) beside this repo to play them.
@@ -25,7 +25,7 @@ Plain HTML, CSS and JavaScript, with nothing to install or build. Run it with `n
 
 **Checking your work**
 - `node --test`: every move and rule.
-- `node design/simulate.mjs 60 hard`: plays 600 matches and prints who wins, how and when. Run it after changing a number.
+- `node design/simulate.mjs 60 hard`: plays 600 matches and prints who wins, how and when. It also tells you what each fighter's knockouts come from. Run it after changing a number.
 - `design/moves.html`: every move with the part that hits in red. `design/sheet.html`: every pose. `design/stages.html`: every stage.
 - `design/thumbnail.html`: the picture for the experiments page. `design/logo.py`: the lettering.
 

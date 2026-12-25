@@ -114,9 +114,9 @@ export function makeScene(canvas) {
       ? { tailwind: [-0.41, 0.76], foxglove: [-0.39, 0.37], roost: [0.02, 0.62], crown: [0.39, 0.32], neon: [0.42, 0.74] }
       : { tailwind: [-0.47, 0.76], neon: [0.47, 0.74], roost: [0, 0.67], foxglove: [-0.31, 0.5], crown: [0.31, 0.49] };
   };
-  const put = (img, x, y, right = false, turn = 0) => {
+  const put = (img, x, y, right = false, turn = 0, up = 9) => {
     g.save(); g.translate(Math.round(x), Math.round(y)); if (right) g.scale(-1, 1);
-    if (turn) { g.translate(0, -12); g.rotate(turn * Math.PI / 2); g.translate(0, 12); }
+    if (turn) { g.translate(0, -up); g.rotate(turn * Math.PI / 2); g.translate(0, up); }
     g.drawImage(img, -FOOT[0], -FOOT[1]); g.restore();
   };
   const shadow = (x, y, q) => { g.globalAlpha = 0.3; disc(g, '#1f4a38', x, y + 1, q, 0.2); g.globalAlpha = 1; };
@@ -138,24 +138,24 @@ export function makeScene(canvas) {
     const at = {};
     // Juno, singing from the left ledge
     const st = t % 3.2, singing = st < 1.9;
-    put(cast.singer[singing ? 'hit' : 'stand'], lx, ly - (Math.floor(t * 4) % 2), true); at.singer = [lx, ly - 27];
-    if (singing) for (let i = 0; i < 3; i++) { const k = st * 1.5 - i * 0.45; if (k > 0 && k < 1.7) ring(g, i % 2 ? '#fff0ff' : '#ff4fae', lx + 9, ly - 15, 5 + k * 15, -0.8, 0.8, 2); }
+    put(cast.singer[singing ? 'hit' : 'stand'], lx, ly - (Math.floor(t * 4) % 2), true); at.singer = [lx, ly - 32];
+    if (singing) for (let i = 0; i < 3; i++) { const k = st * 1.5 - i * 0.45; if (k > 0 && k < 1.7) ring(g, i % 2 ? '#fff0ff' : '#ff4fae', lx + 9, ly - 17, 5 + k * 15, -0.8, 0.8, 2); }
     // The badger winds up and wallops the Tailwind fox off the stage. She opens her tail and glides back
-    const p = t % LOOP, bx = cx - Math.round(sw * 0.36), start = bx + 25, away = cx + sw / 2 + Math.min(20, (w - sw) / 2 - 8), land = cx - 4;
-    shadow(bx, base, 9); put(cast.badger[p > 0.6 && p < 1.5 ? 'up' : p >= 1.5 && p < 2.2 ? 'hit' : 'stand'], bx, base, true); at.badger = [bx, base - 25];
+    const p = t % LOOP, bx = cx - Math.round(sw * 0.36), start = bx + 28, away = cx + sw / 2 + Math.min(20, (w - sw) / 2 - 8), land = cx - 4;
+    shadow(bx, base, 9); put(cast.badger[p > 0.6 && p < 1.5 ? 'up' : p >= 1.5 && p < 2.2 ? 'hit' : 'stand'], bx, base, true); at.badger = [bx, base - 29];
     // The knight and the Crow King, sword against wings
     const kx = cx + Math.round(sw * 0.14), q = (t + 1.6) % 2.6, swing = q > 1 && q < 1.45, dodge = Math.floor((t + 1.6) / 2.6) % 2 && q > 0.95 && q < 1.9 ? Math.sin((q - 0.95) / 0.95 * Math.PI) * 20 : 0;
     const cy = base - 9 - Math.sin(t * 2.6) * 3 - dodge, crx = cx + Math.round(sw * 0.37);
-    shadow(crx, base, 8); put(cast.crow[Math.floor(t * 7) % 2 ? 'up' : 'down'], crx, cy); at.crow = [crx, cy - 29];
-    shadow(kx, base, 8); put(cast.knight[swing ? 'hit' : 'stand'], kx + (swing ? 4 : 0), base, true); at.knight = [kx, base - 27];
+    shadow(crx, base, 8); put(cast.crow[Math.floor(t * 7) % 2 ? 'up' : 'down'], crx, cy); at.crow = [crx, cy - 33];
+    shadow(kx, base, 8); put(cast.knight[swing ? 'hit' : 'stand'], kx + (swing ? 4 : 0), base, true); at.knight = [kx, base - 31];
     if (swing) { const k = (q - 1) / 0.45; for (let i = 0; i < 4; i++) ring(g, i === 0 ? '#ffffff' : i < 3 ? '#bfeaff' : '#7fc4ff', kx + 2, base - 10, 25 - i * 1.6, -1.5 + k, 0.1 + k * 0.6, 2); if (!dodge) spark(crx - 7, cy - 13, k * 0.9); }
     let gx, gy = base, pose = 'stand', face = false, turn = 0;
     if (p < 1.5) gx = start;
     else if (p < 2.7) { const k = (p - 1.5) / 1.2; gx = start + (away - start) * k; gy = base - Math.sin(k * 2.2) * 84; pose = 'air'; turn = Math.floor(k * 9) % 4; for (let i = 1; i < 7; i++) { const b = k - i * 0.055; if (b > 0) disc(g, i % 2 ? '#ffffff' : '#ffe6c4', start + (away - start) * b, base - Math.sin(b * 2.2) * 84 - 12, Math.max(1, 5 - i * 0.6)); } }
     else if (p < 5.3) { const k = (p - 2.7) / 2.6; gx = away + (land - away) * k; gy = base - 68 * (1 - k) ** 0.85 - Math.sin(k * 9) * 3 * (1 - k); pose = 'glide'; }
-    else if (p < 6.2) { gx = land + (start - land) * (p - 5.3) / 0.9; pose = Math.floor(p * 9) % 2 ? 'air' : 'stand'; } else gx = start;
+    else if (p < 6.2) { gx = land + (start - land) * (p - 5.3) / 0.9; pose = ['runA', 'runB', 'runC', 'runD'][Math.floor(p * 12) % 4]; } else gx = start;
     if (gy === base) shadow(gx, base, 8);
-    put(cast.glider[pose], gx, gy, face, turn); at.glider = [gx, gy - (pose === 'glide' ? 34 : 27)];
+    put(cast.glider[pose], gx, gy, face, turn); at.glider = [gx, gy - (pose === 'glide' ? 30 : 21)];
     spark(start - 5, base - 13, (p - 1.5) / 0.4);
     if (chosen) { const [x, y] = at[chosen], b = Math.round(y - 11 + Math.sin(t * 6) * 1.5), X = Math.round(x); for (let i = 0; i < 6; i++) { R(g, INK, X - 6 + i, b + i, 12 - i * 2 + 1, 2); } R(g, INK, X - 6, b - 1, 13, 2); for (let i = 0; i < 5; i++) R(g, '#ffd23f', X - 4 + i, b + i, 9 - i * 2, 1); }
   };

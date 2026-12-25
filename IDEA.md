@@ -20,7 +20,8 @@ Arthur treats his games as parallel realities that share a villain. This is wher
 
 - **Hits push you further the more hurt you are.** There's no health bar. Damage climbs as a percentage, and the higher it is, the further you fly.
 - **You lose a life by leaving the screen,** off the sides, the top or the bottom. Three lives each.
-- **Getting back is half the game.** Everyone has a double jump and one move that helps them return.
+- **Side hits send people sideways, and getting back is half the game.** Everyone has a double jump and one move that helps them return. Being hit out there stops you catching the edge for a moment, so going out after someone pays.
+- **The ground stays in view** unless everyone is high above it.
 - **Few buttons:** move, jump, attack, special, shield. A direction with attack or special changes the move. No long combinations to learn.
 - **Matches last about three minutes,** for two to four fighters. The computer plays anyone who's missing.
 
@@ -30,11 +31,11 @@ They should differ in how you want to play them, and not only in speed and stren
 
 | Fighter | From | Kind | What makes them different | Getting back |
 | --- | --- | --- | --- | --- |
-| **The Tailwind fox** | Tailwind | Light and quick | Weak hits, but lots of them. Best in the air | Opens her tail and glides. The best of the five |
-| **The Foxglove fox** | Foxglove | All-rounder | A sword with good reach. Her tail picks up fire, water or static, which changes her special until she uses it | A rising slash |
-| **Mortimer** | The Borrowed Crown | Heavy | Slow. The mallet takes a moment to swing and ends arguments. Hard to knock away | Throws the mallet up and climbs it. The worst of the five |
-| **Juno** | Teeth & Neon | Keeps her distance | Sound waves. Hits on the beat of the music are stronger | A long note that pushes her upwards |
-| **The Crow King** | Most of them | Trickster | Flies, but tires. Steals whatever the last fighter dropped, and cheats | Flaps five times, each weaker than the last |
+| **The Tailwind fox** | Tailwind | Light and quick, and the smallest | Weak hits, but lots of them. Best in the air, and chases people far off the stage | Opens her tail and glides. The best of the five |
+| **The Foxglove fox** | Foxglove | Swordfighter | The tip of the sword hits much harder than the rest, so she wants people at arm's length. Her tail is dipped in fire, then water, then static | A rising slash |
+| **Mortimer** | The Borrowed Crown | Heavy | The biggest and slowest. Swings straight through a light hit, and one of his is worth four of anyone else's | Throws the mallet up and climbs it. The worst of the five |
+| **Juno** | Teeth & Neon | Keeps her distance | Fills the space in front of her with notes and speakers. Hits on the beat are stronger, and a ring at her feet shows when | A long note that pushes her upwards |
+| **The Crow King** | Most of them | Trickster | Flies, but tires. Ordinary until he steals your special move, which he then uses better than you do | Flaps five times, each weaker than the last |
 
 Next in line: **Tam**, the understudy who knows everyone's part, and so fights with other people's moves.
 

@@ -8,6 +8,7 @@ A platform fighter in the spirit of Super Smash Bros, drawn like [The Borrowed C
 - **A Smash Bros style game.**
 - **The same art style as The Borrowed Crown:** 16-bit characters, dithered skies, bevelled blue windows.
 - **Five characters and five stages to start with.** More over time. The five of each below are agreed.
+- **What comes next** (25 December 2026): more variety between the characters in fighting style, skills and size, then more stages and characters, all balanced and different from each other. He's happy with the game as it is until then. [PROGRESS.md](PROGRESS.md) has the list.
 - It sits on the Experiments page with the bigger games, under construction until it could be played.
 
 Everything below is a suggestion.
@@ -64,7 +65,7 @@ Phones can manage a match against the computer with on-screen buttons, but this 
 
 Steps 1 to 6 of the first plan are built: fighters, a computer opponent, stages, menus, music, controllers and a one-player run. [PROGRESS.md](PROGRESS.md) has the details. Online play is the only step left.
 
-The feel matters more than the number of fighters, so the next work should come from Arthur playing it.
+The feel matters more than the number of fighters, so the next work should come from Arthur playing it. More variety between the five we have comes before adding a sixth.
 
 ## Still to decide
 

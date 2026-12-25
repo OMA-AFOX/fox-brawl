@@ -27,7 +27,7 @@ Plain HTML, CSS and JavaScript, with nothing to install or build. Run it with `n
 - `node --test`: every move and rule.
 - `node design/simulate.mjs 60 hard`: plays 600 matches and prints who wins, how and when. It also tells you what each fighter's knockouts come from. Run it after changing a number.
 - `design/moves.html`: every move with the part that hits in red. `design/sheet.html`: every pose. `design/stages.html`: every stage.
-- `design/thumbnail.html`: the picture for the experiments page. `design/logo.py`: the lettering.
+- `design/cover/`: the picture for the experiments page. `design/thumbnail.html`: the one before it. `design/logo.py`: the lettering.
 
 This repo has no website of its own. [arthur-fox-consulting](https://github.com/OMA-AFOX/arthur-fox-consulting) copies the `main` branch when it's deployed.
 

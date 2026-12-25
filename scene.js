@@ -140,7 +140,7 @@ export function makeScene(canvas) {
     const st = t % 3.2, singing = st < 1.9;
     put(cast.singer[singing ? 'hit' : 'stand'], lx, ly - (Math.floor(t * 4) % 2), true); at.singer = [lx, ly - 32];
     if (singing) for (let i = 0; i < 3; i++) { const k = st * 1.5 - i * 0.45; if (k > 0 && k < 1.7) ring(g, i % 2 ? '#fff0ff' : '#ff4fae', lx + 9, ly - 17, 5 + k * 15, -0.8, 0.8, 2); }
-    // The badger winds up and wallops the Tailwind fox off the stage. She opens her tail and glides back
+    // The badger winds up and wallops the Tailwind fox off the stage. He opens his tail and glides back
     const p = t % LOOP, bx = cx - Math.round(sw * 0.36), start = bx + 28, away = cx + sw / 2 + Math.min(20, (w - sw) / 2 - 8), land = cx - 4;
     shadow(bx, base, 9); put(cast.badger[p > 0.6 && p < 1.5 ? 'up' : p >= 1.5 && p < 2.2 ? 'hit' : 'stand'], bx, base, true); at.badger = [bx, base - 29];
     // The knight and the Crow King, sword against wings

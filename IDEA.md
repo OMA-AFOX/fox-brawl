@@ -32,8 +32,8 @@ They should differ in how you want to play them, and not only in speed and stren
 
 | Fighter | From | Kind | What makes them different | Getting back |
 | --- | --- | --- | --- | --- |
-| **The Tailwind fox** | Tailwind | Light and quick, and the smallest | Weak hits, but lots of them. Best in the air, and chases people far off the stage | Opens her tail and glides. The best of the five |
-| **The Foxglove fox** | Foxglove | Swordfighter | The tip of the sword hits much harder than the rest, so she wants people at arm's length. Her tail is dipped in fire, then water, then static | A rising slash |
+| **The Tailwind fox** | Tailwind | Light and quick, and the smallest | Weak hits, but lots of them. Best in the air, and chases people far off the stage | Opens his tail and glides. The best of the five |
+| **The Foxglove fox** | Foxglove | Swordfighter | The tip of the sword hits much harder than the rest, so he wants people at arm's length. His tail is dipped in fire, then water, then static | A rising slash |
 | **Mortimer** | The Borrowed Crown | Heavy | The biggest and slowest. Swings straight through a light hit, and one of his is worth four of anyone else's | Throws the mallet up and climbs it. The worst of the five |
 | **Juno** | Teeth & Neon | Keeps her distance | Fills the space in front of her with notes and speakers. Hits on the beat are stronger, and a ring at her feet shows when | A long note that pushes her upwards |
 | **The Crow King** | Most of them | Trickster | Flies, but tires. Ordinary until he steals your special move, which he then uses better than you do | Flaps five times, each weaker than the last |

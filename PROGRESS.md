@@ -21,7 +21,7 @@ Suggestions for the second part:
 - **Add one fighter and their home stage at a time,** and check the balance before the next.
 - **Give each new stage a different shape as well as a different trick.** All five now have one main floor with smaller platforms above.
 
-Known weak spot: when Normal computers play each other, the Tailwind fox wins only 29% and Mortimer 62%. On Hard she wins 58%, so it's how the computer plays her and not her numbers. Look in `brain.js`.
+Known weak spot: when Normal computers play each other, the Tailwind fox wins only 29% and Mortimer 62%. On Hard he wins 58%, so it's how the computer plays him and not his numbers. Look in `brain.js`.
 
 ## The second version
 

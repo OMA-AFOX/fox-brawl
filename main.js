@@ -12,7 +12,7 @@ import { frame } from './window.js';
 
 const PEOPLE = {
   glider: { name: 'The Tailwind fox', short: 'Tailwind fox', line: 'Tiny, quick and light. Lots of small hits, then chase them out over the edge and hold jump to glide home.', home: 'island' },
-  knight: { name: 'The Foxglove fox', short: 'Foxglove fox', line: 'Keep your distance: the tip of the sword hits far harder than the rest of it. Her tail is dipped in fire, then water, then static.', home: 'valley' },
+  knight: { name: 'The Foxglove fox', short: 'Foxglove fox', line: 'Keep your distance: the tip of the sword hits far harder than the rest of it. His tail is dipped in fire, then water, then static.', home: 'valley' },
   badger: { name: 'Mortimer', short: 'Mortimer', line: 'Slow, huge, and he brought his own mallet. He swings straight through a hit when he flashes, but he’s poor at getting back.', home: 'theatre' },
   singer: { name: 'Juno', short: 'Juno', line: 'Fill the stage with notes and speakers. The ring at her feet turns gold on the beat, and that’s when she hits hardest.', home: 'rooftops' },
   crow: { name: 'The Crow King', short: 'Crow King', line: 'Five jumps, and nothing special until he uses Finders Keepers. That steals your special move, and he’s better at it than you.', home: 'roost' },
